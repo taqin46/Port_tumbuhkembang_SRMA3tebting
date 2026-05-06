@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Buku Portofolio Tumbuh Kembang Murid – Sekolah Rakyat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --hijau: #1a5c3a;
+    --hijau-muda: #2d7d54;
+    --hijau-pastel: #e6f4ed;
+    --emas: #c9a227;
+    --emas-muda: #f5e6b0;
+    --putih: #fdfcf8;
+    --abu: #6b7280;
+    --abu-gelap: #374151;
+    --teks: #1f2937;
+    --merah-soft: #dc2626;
+    --biru-soft: #1d4ed8;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--putih);
+    color: var(--teks);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-muda) 60%, #4a9e70 100%);
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--emas);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 30px);
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-top: 12px;
+  }
+
+  /* NAV TABS */
+  .nav-wrapper {
+    background: #fff;
+    border-bottom: 2px solid var(--hijau-pastel);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 14px 16px 12px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--abu);
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .tab-btn .tab-icon { font-size: 18px; }
+  .tab-btn .tab-label { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; }
+  .tab-btn .tab-num {
+    font-size: 9px;
+    background: var(--hijau-pastel);
+    color: var(--hijau);
+    border-radius: 10px;
+    padding: 1px 6px;
+    font-weight: 700;
+  }
+  .tab-btn:hover { color: var(--hijau-muda); border-bottom-color: var(--hijau-pastel); }
+  .tab-btn.active {
+    color: var(--hijau);
+    border-bottom-color: var(--hijau);
+  }
+  .tab-btn.active .tab-num { background: var(--hijau); color: #fff; }
+
+  /* SECTIONS */
+  .container { max-width: 900px; margin: 0 auto; padding: 28px 16px 100px; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-muda) 100%);
+    padding: 18px 22px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    margin-bottom: 0;
+  }
+  .section-icon {
+    width: 44px; height: 44px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .section-header p { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 2px; }
+
+  .card {
+    background: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--hijau);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--hijau-pastel);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-inner {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .card-inner .card-title { border-bottom-color: #f3f4f6; }
+
+  /* FORM ELEMENTS */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-row.full { grid-template-columns: 1fr; }
+  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  @media(max-width: 600px) {
+    .form-row, .form-row.three { grid-template-columns: 1fr; }
+  }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--abu-gelap);
+    display: flex; align-items: center; gap: 5px;
+  }
+  label .req { color: var(--merah-soft); }
+  input[type=text], input[type=date], input[type=number], input[type=tel],
+  select, textarea {
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--teks);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--hijau-muda);
+    box-shadow: 0 0 0 3px rgba(45,125,84,0.12);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; }
+
+  /* CHECKBOX ROW */
+  .check-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .check-item {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--hijau-pastel);
+    border: 1.5px solid #c6e6d5;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--hijau);
+    transition: all 0.15s;
+  }
+  .check-item:has(input:checked) {
+    background: var(--hijau);
+    color: #fff;
+    border-color: var(--hijau);
+  }
+  .check-item input { accent-color: var(--hijau); width: 14px; height: 14px; }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    background: var(--hijau);
+    color: #fff;
+    padding: 9px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  td {
+    border: 1px solid #e5e7eb;
+    padding: 6px 8px;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: #f9fafb; }
+  td input, td select { border: none; background: transparent; padding: 4px; font-size: 12px; width: 100%; }
+  td input:focus, td select:focus { outline: 1.5px solid var(--hijau-muda); border-radius: 4px; }
+
+  /* DYNAMIC ROWS */
+  .add-row-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--hijau-pastel);
+    color: var(--hijau);
+    border: 1.5px dashed var(--hijau-muda);
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+  .add-row-btn:hover { background: var(--hijau); color: #fff; border-style: solid; }
+
+  /* SKOR */
+  .skor-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .skor-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .skor-item:hover { transform: scale(1.1); }
+  .skor-item input[type=radio] { accent-color: var(--hijau); }
+  .skor-item span { font-size: 10px; color: var(--abu); }
+
+  /* ALERT */
+  .alert-info {
+    background: #eff6ff;
+    border-left: 4px solid var(--biru-soft);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #1e40af;
+    margin-bottom: 16px;
+  }
+
+  /* BOTTOM BAR */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 2px solid var(--hijau-pastel);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 200;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+  .btn-kirim {
+    display: flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-muda) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(26,92,58,0.35);
+  }
+  .btn-kirim:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,92,58,0.45); }
+  .btn-kirim:active { transform: translateY(0); }
+  .btn-kirim:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .btn-reset {
+    display: flex; align-items: center; gap: 6px;
+    background: #fff;
+    color: var(--abu-gelap);
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { border-color: var(--merah-soft); color: var(--merah-soft); background: #fff5f5; }
+
+  /* TOAST */
+  #toast {
+    position: fixed;
+    top: 20px; right: 20px;
+    background: var(--hijau);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    max-width: 320px;
+    animation: slideIn 0.3s ease;
+  }
+  #toast.error { background: var(--merah-soft); }
+  @keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+
+  /* LOADING */
+  #loading-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .loading-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .spinner {
+    width: 44px; height: 44px;
+    border: 4px solid var(--hijau-pastel);
+    border-top-color: var(--hijau);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-box p { color: var(--abu-gelap); font-size: 14px; font-weight: 600; }
+  .loading-box small { color: var(--abu); font-size: 11px; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--hijau-pastel);
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hijau) 0%, var(--emas) 100%);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* SIGN-OFF TABLE */
+  .signoff-table td input { border-bottom: 1px solid #d1d5db; border-radius: 0; }
+
+  /* TANDA TANGAN */
+  .ttd-box {
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--abu);
+    font-size: 11px;
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  .ref-tag {
+    font-size: 10px;
+    background: var(--emas-muda);
+    color: #92400e;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-weight: 600;
+  }
+
+  .section-nav {
+    display: flex; justify-content: flex-end; gap: 8px;
+    margin-top: 16px;
+  }
+  .nav-next, .nav-prev {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--hijau-pastel);
+    color: var(--hijau);
+    border: 1.5px solid var(--hijau-muda);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 12px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .nav-next:hover, .nav-prev:hover { background: var(--hijau); color: #fff; }
+
+  .ttd-placeholder {
+    text-align: center;
+    font-size: 11px;
+    color: #9ca3af;
+    padding: 18px;
+    border: 1.5px dashed #d1d5db;
+    border-radius: 8px;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Sekolah Rakyat</div>
+  <h1>📚 Buku Portofolio Tumbuh Kembang Murid</h1>
+  <p>Sistem "1 Anak 1 Buku" — Asrama Sekolah Rakyat</p>
+  <div class="privacy-badge">🔒 Dokumen Rahasia — Ref: 4.13.10</div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-wrapper">
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn active" onclick="showSection(0)">
+      <span class="tab-icon">👤</span>
+      <span class="tab-label">Profil</span>
+      <span class="tab-num">I</span>
+    </button>
+    <button class="tab-btn" onclick="showSection(1)">
+      <span class="tab-icon">🏥</span>
+      <span class="tab-label">Kesehatan</span>
+      <span class="tab-num">II</span>
+    </button>
+    <button class="tab-btn" onclick="showSection(2)">
+      <span class="tab-icon">🤝</span>
+      <span class="tab-label">Psikososial</span>
+      <span class="tab-num">III</span>
+    </button>
+    <button class="tab-btn" onclick="showSection(3)">
+      <span class="tab-icon">⭐</span>
+      <span class="tab-label">Pembiasaan</span>
+      <span class="tab-num">IV</span>
+    </button>
+    <button class="tab-btn" onclick="showSection(4)">
+      <span class="tab-icon">💬</span>
+      <span class="tab-label">Konseling</span>
+      <span class="tab-num">V</span>
+    </button>
+    <button class="tab-btn" onclick="showSection(5)">
+      <span class="tab-icon">🏆</span>
+      <span class="tab-label">Apresiasi</span>
+      <span class="tab-num">VI</span>
+    </button>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="container">
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar" style="width:16.6%"></div>
+  </div>
+
+<!-- ========================= BAGIAN I ========================= -->
+<div class="section active" id="sec0">
+  <div class="section-header">
+    <div class="section-icon">👤</div>
+    <div>
+      <h2>Bagian I: Profil dan Identitas Holistik Murid</h2>
+      <p>Wujud penghormatan dalam Memuliakan Rakyat Kecil — diisi oleh Wali Asuh</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🆔 A. Identitas Pribadi</div>
+    <div class="form-row full"><div class="field">
+      <label>Nama Lengkap <span class="req">*</span></label>
+      <input type="text" id="namaLengkap" placeholder="Nama lengkap murid"/>
+    </div></div>
+    <div class="form-row">
+      <div class="field">
+        <label>Nomor Induk Murid (NIM)</label>
+        <input type="text" id="nim" placeholder="Nomor induk murid"/>
+      </div>
+      <div class="field">
+        <label>Tempat / Tanggal Lahir</label>
+        <input type="text" id="ttl" placeholder="Kota, DD/MM/YYYY"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Jenis Kelamin</label>
+        <select id="jenisKelamin">
+          <option value="">— Pilih —</option>
+          <option>Laki-laki</option>
+          <option>Perempuan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Status DTSEN</label>
+        <input type="text" id="dtsen" placeholder="Nomor / Status DTSEN"/>
+      </div>
+    </div>
+
+    <div class="card-title" style="margin-top:20px">👨‍👩‍👧 B. Konteks Keluarga</div>
+    <div class="form-row full"><div class="field">
+      <label>Nama Orang Tua / Wali</label>
+      <input type="text" id="namaOrtu" placeholder="Nama lengkap orang tua / wali"/>
+    </div></div>
+    <div class="form-row full"><div class="field">
+      <label>Alamat Asal</label>
+      <input type="text" id="alamat" placeholder="Alamat lengkap"/>
+    </div></div>
+    <div class="form-row">
+      <div class="field">
+        <label>Kontak Darurat (WA/Telp)</label>
+        <input type="tel" id="kontakDarurat" placeholder="08xx-xxxx-xxxx"/>
+      </div>
+      <div class="field">
+        <label>Hubungan dengan Murid</label>
+        <select id="hubunganOrtu">
+          <option value="">— Pilih —</option>
+          <option>Ayah Kandung</option>
+          <option>Ibu Kandung</option>
+          <option>Wali / Kerabat</option>
+          <option>Orang Tua Angkat</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-title" style="margin-top:20px">📝 C. Catatan Awal (Asesmen Diagnostik)</div>
+    <div class="alert-info">💡 Ringkasan hasil Program Persiapan (1–2 bulan pertama). Fokus pada potensi unik yang perlu dipupuk dengan Welas Asih.</div>
+    <div class="field"><label>Motivasi, Bakat, dan Potensi Dasar</label>
+      <textarea id="potensiDasar" placeholder="Tuliskan motivasi belajar, bakat yang terlihat, potensi unik murid..." rows="4"></textarea>
+    </div>
+  </div>
+  <div class="section-nav"><button class="nav-next" onclick="showSection(1)">Bagian II: Kesehatan →</button></div>
+</div>
+
+<!-- ========================= BAGIAN II ========================= -->
+<div class="section" id="sec1">
+  <div class="section-header">
+    <div class="section-icon">🏥</div>
+    <div>
+      <h2>Bagian II: Rekam Kesehatan Harian dan Berkala</h2>
+      <p>Monitoring gizi, higiene, dan pertumbuhan untuk kemandirian murid</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🧼 A. Log Kepatuhan Higiene Harian <span class="ref-tag">Ref: 5.2.2</span></div>
+    <p style="font-size:12px; color:var(--abu); margin-bottom:12px;">Beri tanda ✓ = Dilakukan, ✗ = Tidak, – = Tidak Berlaku</p>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr>
+        <th style="text-align:left;min-width:180px">Kebiasaan Kebersihan</th>
+        <th>Sen</th><th>Sel</th><th>Rab</th><th>Kam</th><th>Jum</th><th>Sab</th><th>Min</th>
+      </tr></thead>
+      <tbody id="higieneBody">
+        <tr><td>Mandi (2x sehari) & Air Bersih</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Sikat Gigi (Pagi & Malam)</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Cuci Tangan Pakai Sabun (7 Langkah)</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Penggunaan Jamban Sehat</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Potong Kuku (Mingguan)</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Etika Batuk/Bersin</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+        <tr><td>Jemur Alas Tidur/Sprei</td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td><td><input type="text" maxlength="1"/></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="card-title" style="margin-top:20px">🥗 B. Catatan Gizi dan TTD <span class="ref-tag">Ref: 4.13.6</span></div>
+    <div class="form-row full"><div class="field"><label>Pemenuhan Gizi Harian</label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" id="makan3x"/> 3x Makan Utama</label>
+        <label class="check-item"><input type="checkbox" id="snack2x"/> 2x Snack Sehat</label>
+        <label class="check-item"><input type="checkbox" id="minum8"/> Minum 8 Gelas Air</label>
+      </div>
+    </div></div>
+    <div class="form-row full" id="ttdSection"><div class="field"><label>Log Khusus Putri — Tablet Tambah Darah (TTD) <span class="ref-tag">Ref: 5.2.1</span></label>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" id="ttd1"/> Minggu 1</label>
+        <label class="check-item"><input type="checkbox" id="ttd2"/> Minggu 2</label>
+        <label class="check-item"><input type="checkbox" id="ttd3"/> Minggu 3</label>
+        <label class="check-item"><input type="checkbox" id="ttd4"/> Minggu 4</label>
+      </div>
+    </div></div>
+    <div class="field" style="margin-top:10px"><label>Catatan Higiene Menstruasi <span class="ref-tag">Ref: 5.2.1</span></label>
+      <textarea id="higieneHaid" placeholder="Catatan khusus higiene menstruasi (jika relevan)..." rows="2"></textarea>
+    </div>
+
+    <div class="card-title" style="margin-top:20px">📊 C. Data Pertumbuhan & Status Medis (Bulanan)</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Bulan</th><th>BB (kg)</th><th>TB (cm)</th><th>Status Gizi<br>(U/N/O)</th><th>Riwayat Sakit / P3K</th></tr></thead>
+      <tbody id="tumbuhBody">
+        <tr><td><input type="text" placeholder="Januari"/></td><td><input type="number" step="0.1"/></td><td><input type="number" step="0.1"/></td><td><select><option value="">-</option><option>U</option><option>N</option><option>O</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+        <tr><td><input type="text" placeholder="Februari"/></td><td><input type="number" step="0.1"/></td><td><input type="number" step="0.1"/></td><td><select><option value="">-</option><option>U</option><option>N</option><option>O</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+        <tr><td><input type="text" placeholder="Maret"/></td><td><input type="number" step="0.1"/></td><td><input type="number" step="0.1"/></td><td><select><option value="">-</option><option>U</option><option>N</option><option>O</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+      </tbody>
+    </table></div>
+    <button class="add-row-btn" onclick="addTumbuhRow()">+ Tambah Baris Bulan</button>
+    <p style="font-size:11px;color:var(--abu);margin-top:8px;">*U: Underweight, N: Normal, O: Overweight</p>
+  </div>
+  <div class="section-nav">
+    <button class="nav-prev" onclick="showSection(0)">← Bagian I</button>
+    <button class="nav-next" onclick="showSection(2)">Bagian III →</button>
+  </div>
+</div>
+
+<!-- ========================= BAGIAN III ========================= -->
+<div class="section" id="sec2">
+  <div class="section-header">
+    <div class="section-icon">🤝</div>
+    <div>
+      <h2>Bagian III: Perkembangan Psikososial & Pelayanan Sosial</h2>
+      <p>Menerjemahkan 8 Prinsip Sekolah Rakyat menjadi tindakan nyata</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🌱 A. Observasi 8 Prinsip Karakter <span class="ref-tag">Ref: 2.3</span></div>
+    <div class="alert-info">📌 Skor: 1 = Belum tampak, 2 = Mulai tampak, 3 = Berkembang, 4 = Menonjol</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="text-align:left">Aspek Prinsip</th><th>Skor (1–4)</th><th>Catatan Observasi</th></tr></thead>
+      <tbody>
+        <tr><td>Keteladanan & Pembiasaan</td><td style="text-align:center"><select><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td><td><input type="text" placeholder="Catatan welas asih..."/></td></tr>
+        <tr><td>Hikmah & Nasihat</td><td style="text-align:center"><select><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+        <tr><td>Kedisiplinan & Kemandirian</td><td style="text-align:center"><select><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+        <tr><td>Persaudaraan & Ramah Anak</td><td style="text-align:center"><select><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option></select></td><td><input type="text" placeholder="Catatan..."/></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="card-title" style="margin-top:20px">🔁 B. Log 6 Tahap Pelayanan Sosial <span class="ref-tag">Ref: 3.1.2.b.2.b</span></div>
+    <p style="font-size:12px;color:var(--abu);margin-bottom:12px;">Diisi jika murid memerlukan intervensi khusus.</p>
+    <div class="form-row full"><div class="field"><label>1. Kontak Awal</label><input type="text" id="kontakAwal" placeholder="Deskripsi kontak awal..."/></div></div>
+    <div class="form-row full"><div class="field"><label>2. Asesmen Lanjutan</label><input type="text" id="asesmenLanjutan" placeholder="Hasil asesmen lanjutan..."/></div></div>
+    <div class="form-row full"><div class="field"><label>3. Rencana Intervensi</label><textarea id="rencanaIntervensi" rows="2" placeholder="Rencana intervensi yang disepakati..."></textarea></div></div>
+    <div class="form-row full"><div class="field"><label>4. Konferensi Kasus</label><input type="text" placeholder="Lihat detail di Bagian V — Log Konferensi"/></div></div>
+    <div class="form-row full"><div class="field"><label>5. Intervensi Pelaksanaan</label><textarea id="intervensiPelaksanaan" rows="2" placeholder="Deskripsi intervensi yang dilaksanakan..."></textarea></div></div>
+    <div class="form-row full"><div class="field"><label>6. Rujukan (Jika Perlu)</label><input type="text" id="rujukan" placeholder="Ke mana / kepada siapa dirujuk..."/></div></div>
+  </div>
+  <div class="section-nav">
+    <button class="nav-prev" onclick="showSection(1)">← Bagian II</button>
+    <button class="nav-next" onclick="showSection(3)">Bagian IV →</button>
+  </div>
+</div>
+
+<!-- ========================= BAGIAN IV ========================= -->
+<div class="section" id="sec3">
+  <div class="section-header">
+    <div class="section-icon">⭐</div>
+    <div>
+      <h2>Bagian IV: Jurnal Pembiasaan Positif & Kedisiplinan</h2>
+      <p>Membentuk "7 Kebiasaan Hebat" melalui tantangan mingguan yang empatik</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📅 A. Matriks Tantangan Mingguan — 7 Kebiasaan Hebat <span class="ref-tag">Ref: 2.2.8</span></div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="text-align:left">Kebiasaan</th><th>Target Capaian Minggu Ini</th><th>Hasil & Refleksi Wali Asuh</th></tr></thead>
+      <tbody>
+        <tr><td>🌅 Bangun Pagi & Beribadah</td><td><input type="text" placeholder="Target..."/></td><td><input type="text" placeholder="Hasil & refleksi..."/></td></tr>
+        <tr><td>🏃 Olahraga & Makan Sehat</td><td><input type="text" placeholder="Target..."/></td><td><input type="text" placeholder="Hasil & refleksi..."/></td></tr>
+        <tr><td>📚 Belajar & Bermasyarakat</td><td><input type="text" placeholder="Target..."/></td><td><input type="text" placeholder="Hasil & refleksi..."/></td></tr>
+        <tr><td>🌙 Tidur Cepat (Tepat Waktu)</td><td><input type="text" placeholder="Target..."/></td><td><input type="text" placeholder="Hasil & refleksi..."/></td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="card-title" style="margin-top:20px">🏛️ B. Peran dalam Struktur Asrama</div>
+    <div class="form-row">
+      <div class="field"><label>Jabatan</label>
+        <select id="jabatan">
+          <option value="">— Pilih —</option>
+          <option>Ketua Kamar</option>
+          <option>Pengurus OSIS Asrama</option>
+          <option>Anggota</option>
+        </select>
+      </div>
+      <div class="field"><label>Periode Jabatan</label>
+        <input type="text" id="periodeJabatan" placeholder="Semester / Tahun"/>
+      </div>
+    </div>
+    <div class="field"><label>Refleksi Keteladanan <span class="ref-tag">Ref: 3.2.1</span></label>
+      <textarea id="refleksiKeteladanan" rows="3" placeholder="Bagaimana murid berperan sebagai Liaison atau Mediator dalam resolusi konflik ringan?"></textarea>
+    </div>
+  </div>
+  <div class="section-nav">
+    <button class="nav-prev" onclick="showSection(2)">← Bagian III</button>
+    <button class="nav-next" onclick="showSection(4)">Bagian V →</button>
+  </div>
+</div>
+
+<!-- ========================= BAGIAN V ========================= -->
+<div class="section" id="sec4">
+  <div class="section-header">
+    <div class="section-icon">💬</div>
+    <div>
+      <h2>Bagian V: Catatan Dialog Individual & Konseling</h2>
+      <p>Prinsip Individualisasi dan Kerahasiaan adalah prioritas utama</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📓 A. Log Dialog Wali Asuh – Murid</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Hari / Tanggal</th><th>Topik (Pribadi / Akademik / Spiritual)</th><th>Hasil & Tindak Lanjut</th></tr></thead>
+      <tbody id="dialogBody">
+        <tr><td><input type="date"/></td><td><select><option value="">—</option><option>Pribadi</option><option>Akademik</option><option>Spiritual</option><option>Kesehatan</option><option>Keluarga</option></select></td><td><input type="text" placeholder="Hasil & tindak lanjut..."/></td></tr>
+        <tr><td><input type="date"/></td><td><select><option value="">—</option><option>Pribadi</option><option>Akademik</option><option>Spiritual</option><option>Kesehatan</option><option>Keluarga</option></select></td><td><input type="text" placeholder="Hasil & tindak lanjut..."/></td></tr>
+      </tbody>
+    </table></div>
+    <button class="add-row-btn" onclick="addDialogRow()">+ Tambah Sesi Dialog</button>
+
+    <div class="card-title" style="margin-top:20px">👨‍👩‍👧 B. Catatan Komunikasi Keluarga (Forum Bulanan) <span class="ref-tag">Ref: 3.1.4</span></div>
+    <div class="field"><textarea id="komunikasiKeluarga" rows="3" placeholder="Hasil forum komunikasi atau dialog pemulihan dengan orang tua..."></textarea></div>
+
+    <div class="card-title" style="margin-top:20px">🏛️ C. Log Konferensi Kasus (Multi-Disiplin)</div>
+    <p style="font-size:12px;color:var(--abu);margin-bottom:12px;">Pertemuan khusus: Wali Asuh, Wali Asrama, Psikolog/Peksos, Kepala Sekolah.</p>
+    <div class="form-row">
+      <div class="field"><label>Tanggal Konferensi</label><input type="date" id="tglKonferensi"/></div>
+      <div class="field"><label>Peserta Hadir</label><input type="text" id="pesertaKonferensi" placeholder="Nama & jabatan peserta..."/></div>
+    </div>
+    <div class="field"><label>Intisari Masalah & Solusi</label>
+      <textarea id="intisariKonferensi" rows="3" placeholder="Ringkasan permasalahan yang dibahas dan solusi yang disepakati..."></textarea>
+    </div>
+  </div>
+  <div class="section-nav">
+    <button class="nav-prev" onclick="showSection(3)">← Bagian IV</button>
+    <button class="nav-next" onclick="showSection(5)">Bagian VI →</button>
+  </div>
+</div>
+
+<!-- ========================= BAGIAN VI ========================= -->
+<div class="section" id="sec5">
+  <div class="section-header">
+    <div class="section-icon">🏆</div>
+    <div>
+      <h2>Bagian VI: Apresiasi, Konsekuensi & Rekapitulasi</h2>
+      <p>Implementasi Disiplin Positif — Memulihkan perilaku, bukan menghukum</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">🌟 A. Log Apresiasi (Murid sebagai Problem Solver)</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tanggal</th><th>Perilaku Terpuji / Agen Perubahan</th><th>Bentuk Apresiasi (Poin/Penghargaan)</th></tr></thead>
+      <tbody id="apresiasiBody">
+        <tr><td><input type="date"/></td><td><input type="text" placeholder="Deskripsi perilaku terpuji..."/></td><td><input type="text" placeholder="Bentuk apresiasi..."/></td></tr>
+        <tr><td><input type="date"/></td><td><input type="text" placeholder="Deskripsi perilaku terpuji..."/></td><td><input type="text" placeholder="Bentuk apresiasi..."/></td></tr>
+      </tbody>
+    </table></div>
+    <button class="add-row-btn" onclick="addApresiasiRow()">+ Tambah Log Apresiasi</button>
+
+    <div class="card-title" style="margin-top:20px">⚖️ B. Log Konsekuensi Edukatif (Pemulihan Perilaku)</div>
+    <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tanggal</th><th>Jenis Pelanggaran (R/S/B)</th><th>Sanksi Edukatif & Refleksi</th></tr></thead>
+      <tbody id="konsekuensiBody">
+        <tr><td><input type="date"/></td><td><select><option value="">—</option><option>R – Ringan</option><option>S – Sedang</option><option>B – Berat</option></select></td><td><input type="text" placeholder="Sanksi edukatif & refleksi murid..."/></td></tr>
+      </tbody>
+    </table></div>
+    <button class="add-row-btn" onclick="addKonsekuensiRow()">+ Tambah Log Konsekuensi</button>
+
+    <div class="card-title" style="margin-top:20px">📋 C. Resume Tumbuh Kembang Akhir Semester</div>
+    <div class="field"><label>Pencapaian Karakter & Spiritual</label>
+      <textarea id="resumeKarakter" rows="3" placeholder="Ringkasan perkembangan karakter dan spiritual selama semester ini..."></textarea>
+    </div>
+    <div class="field" style="margin-top:12px"><label>Pencapaian Sosial & Kemandirian</label>
+      <textarea id="resumeSosial" rows="3" placeholder="Ringkasan perkembangan sosial dan kemandirian selama semester ini..."></textarea>
+    </div>
+
+    <div class="card-title" style="margin-top:20px">✍️ Fidusia Dokumen — Sign-off Bulanan</div>
+    <div class="tbl-wrap">
+    <table class="signoff-table">
+      <thead><tr><th>Periode (Bulan)</th><th>Wali Asuh</th><th>Wali Asrama</th><th>Wakasek Keasramaan</th></tr></thead>
+      <tbody id="signoffBody">
+        <tr>
+          <td><input type="text" placeholder="Bulan ke-1"/></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+        </tr>
+        <tr>
+          <td><input type="text" placeholder="Bulan ke-2"/></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+        </tr>
+        <tr>
+          <td><input type="text" placeholder="Bulan ke-3"/></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+          <td><div class="ttd-placeholder">Tanda Tangan</div></td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:11px;color:var(--abu);margin-top:8px;">* Tanda tangan fisik dilakukan pada dokumen cetak resmi.</p>
+  </div>
+  <div class="section-nav">
+    <button class="nav-prev" onclick="showSection(4)">← Bagian V</button>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <button class="btn-reset" onclick="konfirmasiReset()">🗑️ Reset Form</button>
+  <button class="btn-kirim" onclick="prosesKirim()" id="btnKirim">
+    📧 Generate PDF & Kirim ke Email
+  </button>
+</div>
+
+<!-- LOADING -->
+<div id="loading-overlay">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <p id="loadingText">Membuat PDF...</p>
+    <small>Mohon tunggu sebentar</small>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// EMAILJS INIT
+// ============================================================
+(function(){
+  emailjs.init({ publicKey: "YOUR_EMAILJS_PUBLIC_KEY" });
+})();
+
+const TARGET_EMAIL = "muttaqin0046@gmail.com";
+const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+
+// ============================================================
+// TAB NAVIGATION
+// ============================================================
+let currentSection = 0;
+const totalSections = 6;
+
+function showSection(idx) {
+  document.querySelectorAll('.section').forEach((s,i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  currentSection = idx;
+  const pct = ((idx + 1) / totalSections * 100).toFixed(1);
+  document.getElementById('progressBar').style.width = pct + '%';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// DYNAMIC ROWS
+// ============================================================
+function addTumbuhRow() {
+  const tb = document.getElementById('tumbuhBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" placeholder="Bulan"/></td><td><input type="number" step="0.1"/></td><td><input type="number" step="0.1"/></td><td><select><option value="">-</option><option>U</option><option>N</option><option>O</option></select></td><td><input type="text" placeholder="Catatan..."/></td>`;
+  tb.appendChild(tr);
+}
+function addDialogRow() {
+  const tb = document.getElementById('dialogBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="date"/></td><td><select><option value="">—</option><option>Pribadi</option><option>Akademik</option><option>Spiritual</option><option>Kesehatan</option><option>Keluarga</option></select></td><td><input type="text" placeholder="Hasil & tindak lanjut..."/></td>`;
+  tb.appendChild(tr);
+}
+function addApresiasiRow() {
+  const tb = document.getElementById('apresiasiBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="date"/></td><td><input type="text" placeholder="Deskripsi perilaku terpuji..."/></td><td><input type="text" placeholder="Bentuk apresiasi..."/></td>`;
+  tb.appendChild(tr);
+}
+function addKonsekuensiRow() {
+  const tb = document.getElementById('konsekuensiBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="date"/></td><td><select><option value="">—</option><option>R – Ringan</option><option>S – Sedang</option><option>B – Berat</option></select></td><td><input type="text" placeholder="Sanksi edukatif & refleksi murid..."/></td>`;
+  tb.appendChild(tr);
+}
+
+// ============================================================
+// COLLECT ALL FORM DATA
+// ============================================================
+function collectData() {
+  const g = (id) => { const el=document.getElementById(id); return el ? el.value : ''; };
+  const checked = (id) => { const el=document.getElementById(id); return el && el.checked ? '✓' : '✗'; };
+
+  // Higiene table
+  const higieneRows = [];
+  document.querySelectorAll('#higieneBody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    const row = [cells[0].textContent.trim()];
+    for(let i=1;i<cells.length;i++) row.push(cells[i].querySelector('input')?.value || '');
+    higieneRows.push(row);
+  });
+
+  // Tumbuh table
+  const tumbuhRows = [];
+  document.querySelectorAll('#tumbuhBody tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input,select');
+    tumbuhRows.push([...inputs].map(i => i.value));
+  });
+
+  // Karakter table
+  const karakterRows = [];
+  document.querySelectorAll('#sec2 .tbl-wrap table tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    karakterRows.push([cells[0].textContent.trim(), cells[1].querySelector('select')?.value||'', cells[2].querySelector('input')?.value||'']);
+  });
+
+  // Kebiasaan table
+  const kebiasaanRows = [];
+  document.querySelectorAll('#sec3 .tbl-wrap table tbody tr').forEach(tr => {
+    const cells = tr.querySelectorAll('td');
+    kebiasaanRows.push([cells[0].textContent.trim(), cells[1].querySelector('input')?.value||'', cells[2].querySelector('input')?.value||'']);
+  });
+
+  // Dialog
+  const dialogRows = [];
+  document.querySelectorAll('#dialogBody tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input,select');
+    dialogRows.push([...inputs].map(i => i.value));
+  });
+
+  // Apresiasi
+  const apresiasiRows = [];
+  document.querySelectorAll('#apresiasiBody tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input');
+    apresiasiRows.push([...inputs].map(i => i.value));
+  });
+
+  // Konsekuensi
+  const konsekuensiRows = [];
+  document.querySelectorAll('#konsekuensiBody tr').forEach(tr => {
+    const inputs = tr.querySelectorAll('input,select');
+    konsekuensiRows.push([...inputs].map(i => i.value));
+  });
+
+  return {
+    namaLengkap: g('namaLengkap'), nim: g('nim'), ttl: g('ttl'),
+    jenisKelamin: g('jenisKelamin'), dtsen: g('dtsen'),
+    namaOrtu: g('namaOrtu'), alamat: g('alamat'),
+    kontakDarurat: g('kontakDarurat'), hubunganOrtu: g('hubunganOrtu'),
+    potensiDasar: g('potensiDasar'),
+    higieneRows,
+    makan3x: checked('makan3x'), snack2x: checked('snack2x'), minum8: checked('minum8'),
+    ttd1: checked('ttd1'), ttd2: checked('ttd2'), ttd3: checked('ttd3'), ttd4: checked('ttd4'),
+    higieneHaid: g('higieneHaid'),
+    tumbuhRows,
+    kontakAwal: g('kontakAwal'), asesmenLanjutan: g('asesmenLanjutan'),
+    rencanaIntervensi: g('rencanaIntervensi'), intervensiPelaksanaan: g('intervensiPelaksanaan'),
+    rujukan: g('rujukan'), karakterRows, kebiasaanRows,
+    jabatan: g('jabatan'), periodeJabatan: g('periodeJabatan'),
+    refleksiKeteladanan: g('refleksiKeteladanan'),
+    dialogRows, komunikasiKeluarga: g('komunikasiKeluarga'),
+    tglKonferensi: g('tglKonferensi'), pesertaKonferensi: g('pesertaKonferensi'),
+    intisariKonferensi: g('intisariKonferensi'),
+    apresiasiRows, konsekuensiRows,
+    resumeKarakter: g('resumeKarakter'), resumeSosial: g('resumeSosial')
+  };
+}
+
+// ============================================================
+// GENERATE PDF
+// ============================================================
+function generatePDF(data) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+  const W = 210, M = 14;
+  let y = 0;
+
+  const HIJAU = [26, 92, 58];
+  const EMAS = [201, 162, 39];
+  const ABU = [107, 114, 128];
+  const PUTIH = [253, 252, 248];
+
+  function header() {
+    doc.setFillColor(...HIJAU);
+    doc.rect(0, 0, W, 32, 'F');
+    doc.setFontSize(14); doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255);
+    doc.text('Buku Portofolio Tumbuh Kembang Murid', W/2, 12, {align:'center'});
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    doc.text('Sistem "1 Anak 1 Buku" — Asrama Sekolah Rakyat', W/2, 18, {align:'center'});
+    doc.setFontSize(8);
+    doc.text('[RAHASIA — Ref: 4.13.10]', W/2, 24, {align:'center'});
+    doc.setFontSize(8); doc.setTextColor(...ABU);
+    doc.text('Digenerate: ' + new Date().toLocaleString('id-ID'), W/2, 29, {align:'center'});
+    y = 38;
+  }
+
+  function sectionTitle(title) {
+    checkPage(14);
+    doc.setFillColor(...HIJAU);
+    doc.roundedRect(M, y, W - M*2, 9, 2, 2, 'F');
+    doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255);
+    doc.text(title, M+4, y+6);
+    y += 13;
+  }
+
+  function subTitle(title) {
+    checkPage(8);
+    doc.setFillColor(230, 244, 237);
+    doc.rect(M, y, W - M*2, 7, 'F');
+    doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(...HIJAU);
+    doc.text(title, M+3, y+5);
+    y += 10;
+  }
+
+  function field(label, value) {
+    checkPage(10);
+    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(55,65,81);
+    doc.text(label + ':', M, y);
+    doc.setFont('helvetica','normal'); doc.setTextColor(31,41,55);
+    const lines = doc.splitTextToSize(value || '—', W - M*2 - 40);
+    doc.text(lines, M + 42, y);
+    y += (lines.length * 5) + 2;
+  }
+
+  function checkPage(need) {
+    if (y + need > 280) {
+      doc.addPage();
+      y = 14;
+    }
+  }
+
+  function tableSimple(headers, rows, colWidths) {
+    checkPage(16);
+    const totalW = W - M*2;
+    const widths = colWidths || headers.map(() => totalW / headers.length);
+    // Header row
+    doc.setFillColor(...HIJAU);
+    doc.rect(M, y, totalW, 7, 'F');
+    doc.setFontSize(7.5); doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255);
+    let x = M;
+    headers.forEach((h, i) => { doc.text(h, x+2, y+5); x += widths[i]; });
+    y += 7;
+    // Data rows
+    rows.forEach((row, ri) => {
+      checkPage(7);
+      const rowH = 7;
+      doc.setFillColor(ri%2===0 ? 255 : 249, ri%2===0 ? 255 : 250, ri%2===0 ? 255 : 251);
+      doc.rect(M, y, totalW, rowH, 'F');
+      doc.setDrawColor(229,231,235);
+      doc.rect(M, y, totalW, rowH, 'S');
+      doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(31,41,55);
+      x = M;
+      row.forEach((cell, ci) => {
+        const txt = doc.splitTextToSize(String(cell||'—'), widths[ci]-4);
+        doc.text(txt[0] || '', x+2, y+5);
+        x += widths[ci];
+      });
+      y += rowH;
+    });
+    y += 4;
+  }
+
+  // ---- BUILD PDF ----
+  header();
+
+  // BAGIAN I
+  sectionTitle('BAGIAN I: PROFIL DAN IDENTITAS HOLISTIK MURID');
+  subTitle('A. Identitas Pribadi');
+  field('Nama Lengkap', data.namaLengkap);
+  field('Nomor Induk Murid', data.nim);
+  field('Tempat / Tgl Lahir', data.ttl);
+  field('Jenis Kelamin', data.jenisKelamin);
+  field('Status DTSEN', data.dtsen);
+  subTitle('B. Konteks Keluarga');
+  field('Nama Orang Tua/Wali', data.namaOrtu);
+  field('Alamat Asal', data.alamat);
+  field('Kontak Darurat', data.kontakDarurat);
+  field('Hubungan', data.hubunganOrtu);
+  subTitle('C. Catatan Awal — Asesmen Diagnostik');
+  checkPage(20);
+  doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(55,65,81);
+  doc.text('Motivasi, Bakat & Potensi Dasar:', M, y); y += 5;
+  doc.setFont('helvetica','normal'); doc.setTextColor(31,41,55);
+  const potLines = doc.splitTextToSize(data.potensiDasar || '—', W - M*2);
+  doc.text(potLines, M, y); y += potLines.length * 5 + 6;
+
+  // BAGIAN II
+  sectionTitle('BAGIAN II: REKAM KESEHATAN HARIAN DAN BERKALA');
+  subTitle('A. Log Higiene Mingguan (Ref: 5.2.2)');
+  tableSimple(['Kebiasaan','Sen','Sel','Rab','Kam','Jum','Sab','Min'],
+    data.higieneRows, [62,16,16,16,16,16,16,16]);
+
+  subTitle('B. Catatan Gizi dan TTD');
+  field('3x Makan Utama', data.makan3x + ' | 2x Snack: ' + data.snack2x + ' | 8 Gelas: ' + data.minum8);
+  field('TTD Putri', 'Mg1:'+data.ttd1+' Mg2:'+data.ttd2+' Mg3:'+data.ttd3+' Mg4:'+data.ttd4);
+  field('Higiene Menstruasi', data.higieneHaid);
+
+  subTitle('C. Data Pertumbuhan Bulanan');
+  tableSimple(['Bulan','BB (kg)','TB (cm)','Status','Riwayat Sakit'],
+    data.tumbuhRows, [36,24,24,22,76]);
+
+  // BAGIAN III
+  sectionTitle('BAGIAN III: PERKEMBANGAN PSIKOSOSIAL & PELAYANAN SOSIAL');
+  subTitle('A. Observasi 8 Prinsip Karakter (Ref: 2.3)');
+  tableSimple(['Aspek Prinsip','Skor','Catatan Observasi'],
+    data.karakterRows, [60,20,102]);
+
+  subTitle('B. Log 6 Tahap Pelayanan Sosial (Ref: 3.1.2.b.2.b)');
+  field('1. Kontak Awal', data.kontakAwal);
+  field('2. Asesmen Lanjutan', data.asesmenLanjutan);
+  field('3. Rencana Intervensi', data.rencanaIntervensi);
+  field('5. Intervensi Pelaksanaan', data.intervensiPelaksanaan);
+  field('6. Rujukan', data.rujukan);
+
+  // BAGIAN IV
+  sectionTitle('BAGIAN IV: JURNAL PEMBIASAAN POSITIF & KEDISIPLINAN');
+  subTitle('A. Matriks 7 Kebiasaan Hebat (Ref: 2.2.8)');
+  tableSimple(['Kebiasaan','Target Minggu Ini','Hasil & Refleksi'],
+    data.kebiasaanRows, [50,62,70]);
+
+  subTitle('B. Peran dalam Struktur Asrama');
+  field('Jabatan', data.jabatan + (data.periodeJabatan ? ' | Periode: '+data.periodeJabatan : ''));
+  field('Refleksi Keteladanan', data.refleksiKeteladanan);
+
+  // BAGIAN V
+  sectionTitle('BAGIAN V: CATATAN DIALOG INDIVIDUAL & KONSELING');
+  subTitle('A. Log Dialog Wali Asuh – Murid');
+  tableSimple(['Tanggal','Topik','Hasil & Tindak Lanjut'],
+    data.dialogRows, [30,35,117]);
+
+  subTitle('B. Komunikasi Keluarga (Ref: 3.1.4)');
+  checkPage(16);
+  doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(31,41,55);
+  const kkLines = doc.splitTextToSize(data.komunikasiKeluarga || '—', W - M*2);
+  doc.text(kkLines, M, y); y += kkLines.length * 5 + 6;
+
+  subTitle('C. Log Konferensi Kasus');
+  field('Tanggal', data.tglKonferensi);
+  field('Peserta Hadir', data.pesertaKonferensi);
+  field('Intisari Masalah & Solusi', data.intisariKonferensi);
+
+  // BAGIAN VI
+  sectionTitle('BAGIAN VI: APRESIASI, KONSEKUENSI & REKAPITULASI');
+  subTitle('A. Log Apresiasi');
+  tableSimple(['Tanggal','Perilaku Terpuji','Bentuk Apresiasi'],
+    data.apresiasiRows, [28,90,64]);
+
+  subTitle('B. Log Konsekuensi Edukatif');
+  tableSimple(['Tanggal','Jenis Pelanggaran','Sanksi Edukatif & Refleksi'],
+    data.konsekuensiRows, [28,30,124]);
+
+  subTitle('C. Resume Tumbuh Kembang Akhir Semester');
+  field('Karakter & Spiritual', data.resumeKarakter);
+  field('Sosial & Kemandirian', data.resumeSosial);
+
+  // FOOTER on each page
+  const totalPages = doc.getNumberOfPages();
+  for (let i=1; i<=totalPages; i++) {
+    doc.setPage(i);
+    doc.setFontSize(7.5); doc.setFont('helvetica','italic'); doc.setTextColor(...ABU);
+    doc.text('Buku Portofolio Tumbuh Kembang — RAHASIA — Ref: 4.13.10', M, 291);
+    doc.text('Hal ' + i + ' / ' + totalPages, W-M, 291, {align:'right'});
+    doc.setDrawColor(...HIJAU); doc.setLineWidth(0.5);
+    doc.line(M, 288, W-M, 288);
+  }
+
+  return doc;
+}
+
+// ============================================================
+// KIRIM EMAIL via EmailJS
+// ============================================================
+async function prosesKirim() {
+  const nama = document.getElementById('namaLengkap').value.trim();
+  if (!nama) {
+    showToast('⚠️ Isi terlebih dahulu Nama Lengkap murid di Bagian I!', true);
+    showSection(0);
+    return;
+  }
+
+  showLoading(true, 'Mengumpulkan data...');
+  const btn = document.getElementById('btnKirim');
+  btn.disabled = true;
+
+  try {
+    await delay(300);
+    updateLoadingText('Membuat PDF...');
+    const data = collectData();
+    await delay(200);
+
+    const doc = generatePDF(data);
+    const pdfBase64 = doc.output('datauristring');
+
+    updateLoadingText('Mengirim ke email...');
+    await delay(200);
+
+    // Build email HTML summary
+    const ringkasan = `
+<h2 style="color:#1a5c3a">📚 Laporan Portofolio Tumbuh Kembang Murid</h2>
+<p><strong>Nama Murid:</strong> ${data.namaLengkap || '—'}</p>
+<p><strong>NIM:</strong> ${data.nim || '—'}</p>
+<p><strong>Tanggal Kirim:</strong> ${new Date().toLocaleString('id-ID')}</p>
+<hr/>
+<p><strong>Jenis Kelamin:</strong> ${data.jenisKelamin || '—'}</p>
+<p><strong>Orang Tua/Wali:</strong> ${data.namaOrtu || '—'}</p>
+<p><strong>Kontak:</strong> ${data.kontakDarurat || '—'}</p>
+<hr/>
+<p><strong>Potensi Dasar:</strong> ${data.potensiDasar || '—'}</p>
+<p><strong>Resume Karakter:</strong> ${data.resumeKarakter || '—'}</p>
+<p><strong>Resume Sosial:</strong> ${data.resumeSosial || '—'}</p>
+<hr/>
+<p style="color:#6b7280;font-size:12px">PDF lengkap terlampir. Dokumen ini bersifat RAHASIA — Ref: 4.13.10</p>
+    `.trim();
+
+    // EmailJS send
+    const templateParams = {
+      to_email: TARGET_EMAIL,
+      to_name: 'Admin Sekolah Rakyat',
+      from_name: 'Sistem Portofolio Sekolah Rakyat',
+      subject: `Portofolio Tumbuh Kembang: ${data.namaLengkap} — ${new Date().toLocaleDateString('id-ID')}`,
+      message_html: ringkasan,
+      pdf_attachment: pdfBase64,
+      nama_murid: data.namaLengkap || '—',
+      tanggal: new Date().toLocaleString('id-ID'),
+    };
+
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+
+    showLoading(false);
+    btn.disabled = false;
+    showToast('✅ PDF berhasil dibuat & dikirim ke ' + TARGET_EMAIL);
+
+    // Also trigger download
+    doc.save(`Portofolio_${data.namaLengkap.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+
+  } catch (err) {
+    console.error(err);
+    showLoading(false);
+    btn.disabled = false;
+
+    // If EmailJS not configured, still download the PDF
+    if (err.toString().includes('PUBLIC_KEY') || err.status === 400 || err.status === 401 || err.status === 422) {
+      showToast('⚠️ Konfigurasi EmailJS belum diset. PDF tetap diunduh!', true);
+      const data2 = collectData();
+      const doc2 = generatePDF(data2);
+      doc2.save(`Portofolio_${data2.namaLengkap.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+    } else {
+      showToast('❌ Gagal mengirim email. PDF tetap diunduh.', true);
+      const data3 = collectData();
+      const doc3 = generatePDF(data3);
+      doc3.save(`Portofolio_${data3.namaLengkap.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`);
+    }
+  }
+}
+
+function konfirmasiReset() {
+  if (confirm('Reset semua isian form? Data yang belum dikirim akan hilang.')) {
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      if (el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    showToast('🗑️ Form berhasil direset.');
+  }
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function showLoading(show, text='Memproses...') {
+  const ov = document.getElementById('loading-overlay');
+  ov.style.display = show ? 'flex' : 'none';
+  if (text) document.getElementById('loadingText').textContent = text;
+}
+function updateLoadingText(t) { document.getElementById('loadingText').textContent = t; }
+
+let toastTimer;
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = isError ? 'error' : '';
+  t.style.display = 'flex';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.display = 'none'; }, 4500);
+}
+</script>
+</body>
+</html>
